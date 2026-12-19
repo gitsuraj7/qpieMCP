@@ -3,10 +3,13 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=1920, height=1080" />
-    <title>Cairn — Astra Memory Fabric Demo</title>
+    <title>Cairn — 60s Matte Monochrome 3D Showcase</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
     <style>
       * {
@@ -18,8 +21,8 @@
         padding: 0;
         width: 100%;
         height: 100%;
-        background: #0b0b0c;
-        color: #f2f2f3;
+        background: #070708;
+        color: #f5f5f7;
         font-family: "Plus Jakarta Sans", system-ui, sans-serif;
         overflow: hidden;
       }
@@ -28,38 +31,12 @@
         width: 100%;
         height: 100%;
         overflow: hidden;
-        background: radial-gradient(circle at 50% 42%, #171923 0%, #0b0b0c 70%);
+        background: #070708;
       }
-      .grid-bg {
-        position: absolute;
-        inset: 0;
-        background-image:
-          linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-          linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-        background-size: 64px 64px;
-        pointer-events: none;
+      .mono {
+        font-family: "JetBrains Mono", monospace;
       }
-      .aura-amber {
-        position: absolute;
-        width: 780px;
-        height: 780px;
-        left: 56%;
-        top: 10%;
-        border-radius: 9999px;
-        background: radial-gradient(circle, rgba(255, 176, 92, 0.14) 0%, rgba(255, 176, 92, 0) 68%);
-        pointer-events: none;
-      }
-      .aura-ice {
-        position: absolute;
-        width: 720px;
-        height: 720px;
-        left: 8%;
-        top: 22%;
-        border-radius: 9999px;
-        background: radial-gradient(circle, rgba(170, 194, 255, 0.12) 0%, rgba(170, 194, 255, 0) 68%);
-        pointer-events: none;
-      }
-      .stage-perspective {
+      .stage-3d {
         position: absolute;
         inset: 0;
         perspective: 1450px;
@@ -69,8 +46,8 @@
       }
       .camera-rig {
         position: relative;
-        width: 1640px;
-        height: 920px;
+        width: 1920px;
+        height: 1080px;
         transform-style: preserve-3d;
       }
       .clip {
@@ -80,194 +57,257 @@
         align-items: center;
         justify-content: center;
       }
-      .mono {
-        font-family: "JetBrains Mono", monospace;
+
+      /* Matte Black & Porcelain White Surfaces */
+      .bg-black {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at 50% 40%, #161619 0%, #070708 72%);
       }
-      .card {
-        background: rgba(18, 19, 24, 0.94);
-        border: 1px solid rgba(255, 255, 255, 0.12);
-        border-radius: 22px;
-        box-shadow: 0 32px 90px rgba(0, 0, 0, 0.65);
+      .bg-white {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at 50% 40%, #ffffff 0%, #ededf0 78%);
+        color: #070708;
       }
-      .pill {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        padding: 7px 14px;
-        border-radius: 9999px;
-        font-size: 15px;
-        font-weight: 600;
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
-        border: 1px solid rgba(255, 255, 255, 0.14);
-        background: rgba(255, 255, 255, 0.05);
-        color: #d6dcf0;
+      .matte-grid-dark {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+        background-size: 72px 72px;
+        pointer-events: none;
       }
-      .pill-amber {
-        border-color: rgba(255, 176, 92, 0.42);
-        background: rgba(255, 176, 92, 0.14);
-        color: #ffd39e;
-      }
-      .pill-green {
-        border-color: rgba(52, 211, 153, 0.42);
-        background: rgba(52, 211, 153, 0.14);
-        color: #6ee7b7;
-      }
-      .pill-red {
-        border-color: rgba(248, 113, 113, 0.45);
-        background: rgba(248, 113, 113, 0.14);
-        color: #fca5a5;
-      }
-      .btn {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 10px;
-        padding: 14px 26px;
-        border-radius: 12px;
-        font-size: 19px;
-        font-weight: 600;
-        border: 1px solid rgba(255, 176, 92, 0.55);
-        background: #ffb05c;
-        color: #0b0b0c;
-        box-shadow: 0 10px 30px rgba(255, 176, 92, 0.25);
-      }
-      .btn-ice {
-        border-color: rgba(170, 194, 255, 0.5);
-        background: #aac2ff;
-        color: #0b0b0c;
-        box-shadow: 0 10px 30px rgba(170, 194, 255, 0.22);
+      .matte-grid-light {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(to right, rgba(7, 7, 8, 0.05) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(7, 7, 8, 0.05) 1px, transparent 1px);
+        background-size: 72px 72px;
+        pointer-events: none;
       }
 
-      /* Scene 1: Intro bars & title */
-      .intro-wrap {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 28px;
-        text-align: center;
-      }
-      .bars-row {
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
-        align-items: center;
-      }
-      .bar {
-        width: 148px;
-        height: 8px;
-        border-radius: 9999px;
-        background: #f2f2f3;
-      }
-      .bar-amber {
-        background: #ffb05c;
-      }
-      .hero-title {
-        margin: 0;
-        font-size: 92px;
-        font-weight: 700;
-        letter-spacing: -0.03em;
-        line-height: 1.05;
-        color: #f2f2f3;
-      }
-      .hero-sub {
-        margin: 0;
-        font-size: 30px;
-        color: #b7c0d8;
-        max-width: 980px;
-        line-height: 1.4;
-      }
-
-      /* Workbench Window */
-      .window-frame {
-        width: 1520px;
+      /* 3D Titanium Device Frame */
+      .device-frame {
+        position: relative;
+        width: 1460px;
         height: 820px;
-        padding: 28px 32px;
+        border-radius: 34px;
+        padding: 16px;
+        background: linear-gradient(145deg, #2b2b30 0%, #121215 48%, #222226 100%);
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        box-shadow:
+          0 50px 120px rgba(0, 0, 0, 0.85),
+          inset 0 1px 0 rgba(255, 255, 255, 0.25);
+        transform-style: preserve-3d;
+      }
+      .device-screen {
+        width: 100%;
+        height: 100%;
+        border-radius: 22px;
+        overflow: hidden;
+        background: #070708;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      .device-screen video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      /* Floating 3D HUD Badges */
+      .float-badge-dark {
+        position: absolute;
+        padding: 18px 26px;
+        border-radius: 18px;
+        background: rgba(14, 14, 16, 0.92);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        color: #f5f5f7;
+        box-shadow: 0 28px 70px rgba(0, 0, 0, 0.75);
+      }
+      .float-badge-light {
+        position: absolute;
+        padding: 18px 26px;
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.96);
+        border: 1px solid rgba(7, 7, 8, 0.14);
+        color: #070708;
+        box-shadow: 0 28px 70px rgba(0, 0, 0, 0.18);
+      }
+
+      /* Cards & Buttons */
+      .card-dark {
+        width: 1480px;
+        height: 800px;
+        border-radius: 30px;
+        padding: 36px 42px;
+        background: #101012;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        box-shadow: 0 40px 100px rgba(0, 0, 0, 0.8);
         display: flex;
         flex-direction: column;
-        gap: 22px;
+        gap: 26px;
       }
-      .window-topbar {
+      .card-light {
+        width: 1480px;
+        height: 800px;
+        border-radius: 30px;
+        padding: 36px 42px;
+        background: #ffffff;
+        border: 1px solid rgba(7, 7, 8, 0.12);
+        box-shadow: 0 36px 90px rgba(0, 0, 0, 0.12);
+        color: #070708;
         display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding-bottom: 18px;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-      }
-      .dots {
-        display: flex;
-        gap: 10px;
-      }
-      .dot {
-        width: 13px;
-        height: 13px;
-        border-radius: 9999px;
-        background: rgba(255, 255, 255, 0.22);
+        flex-direction: column;
+        gap: 26px;
       }
       .split-2 {
         display: grid;
         grid-template-columns: 1fr 1fr;
-        gap: 24px;
+        gap: 28px;
         flex: 1;
       }
-      .panel {
-        background: rgba(11, 11, 12, 0.85);
+      .sub-panel-dark {
+        background: #070708;
         border: 1px solid rgba(255, 255, 255, 0.1);
-        border-radius: 16px;
-        padding: 26px;
+        border-radius: 20px;
+        padding: 30px;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
       }
-      .panel-title {
-        margin: 0 0 10px 0;
-        font-size: 28px;
-        font-weight: 700;
-        color: #f2f2f3;
-      }
-      .panel-copy {
-        margin: 0;
-        font-size: 20px;
-        line-height: 1.5;
-        color: #c2cadc;
-      }
-      .code-box {
-        background: #07080a;
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        border-radius: 12px;
-        padding: 18px 20px;
-        font-size: 18px;
-        line-height: 1.55;
-        color: #dbe3f7;
-      }
-
-      /* Layer Stack */
-      .stack-list {
+      .sub-panel-light {
+        background: #f5f5f7;
+        border: 1px solid rgba(7, 7, 8, 0.1);
+        border-radius: 20px;
+        padding: 30px;
         display: flex;
         flex-direction: column;
-        gap: 10px;
+        justify-content: space-between;
       }
-      .stack-row {
-        display: flex;
+      .pill-dark {
+        display: inline-flex;
         align-items: center;
-        justify-content: space-between;
-        padding: 13px 18px;
-        border-radius: 12px;
-        background: rgba(255, 255, 255, 0.04);
-        border: 1px solid rgba(255, 255, 255, 0.09);
-        font-size: 19px;
+        padding: 8px 16px;
+        border-radius: 9999px;
+        font-size: 15px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        color: #f5f5f7;
       }
-      .stack-row-hot {
-        border-color: rgba(255, 176, 92, 0.45);
-        background: rgba(255, 176, 92, 0.1);
+      .pill-light {
+        display: inline-flex;
+        align-items: center;
+        padding: 8px 16px;
+        border-radius: 9999px;
+        font-size: 15px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        background: #070708;
+        color: #f5f5f7;
+      }
+      .btn-white {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 15px 30px;
+        border-radius: 14px;
+        font-size: 20px;
+        font-weight: 700;
+        background: #f5f5f7;
+        color: #070708;
+        box-shadow: 0 12px 30px rgba(255, 255, 255, 0.14);
+      }
+      .btn-black {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 15px 30px;
+        border-radius: 14px;
+        font-size: 20px;
+        font-weight: 700;
+        background: #070708;
+        color: #f5f5f7;
+        box-shadow: 0 12px 30px rgba(7, 7, 8, 0.22);
+      }
+      .code-dark {
+        background: #040405;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 14px;
+        padding: 20px 22px;
+        font-size: 19px;
+        line-height: 1.55;
+        color: #e4e4e7;
+      }
+      .code-light {
+        background: #ffffff;
+        border: 1px solid rgba(7, 7, 8, 0.12);
+        border-radius: 14px;
+        padding: 20px 22px;
+        font-size: 19px;
+        line-height: 1.55;
+        color: #18181b;
       }
 
-      /* Cursor & Click Ripple */
+      /* Kinetic Typography */
+      .center-col {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        gap: 24px;
+        padding: 0 120px;
+      }
+      .bars-4 {
+        display: flex;
+        flex-direction: column;
+        gap: 11px;
+        align-items: center;
+      }
+      .bar-item {
+        width: 156px;
+        height: 8px;
+        border-radius: 9999px;
+        background: #f5f5f7;
+      }
+      .display-xl {
+        margin: 0;
+        font-size: 108px;
+        font-weight: 800;
+        letter-spacing: -0.04em;
+        line-height: 0.98;
+      }
+      .display-lg {
+        margin: 0;
+        font-size: 76px;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        line-height: 1.05;
+      }
+      .sub-lg {
+        margin: 0;
+        font-size: 30px;
+        line-height: 1.4;
+        max-width: 960px;
+        opacity: 0.76;
+      }
+
+      /* Cursor & Ripple */
       .cursor-layer {
         position: absolute;
         inset: 0;
         pointer-events: none;
-        z-index: 40;
+        z-index: 45;
       }
       #demo-cursor {
         position: absolute;
@@ -280,42 +320,44 @@
         position: absolute;
         left: 0;
         top: 0;
-        width: 64px;
-        height: 64px;
+        width: 68px;
+        height: 68px;
         border-radius: 9999px;
-        border: 3px solid #ffb05c;
+        border: 3px solid #71717a;
       }
 
-      /* Bottom HUD Caption Bar */
+      /* Minimal Matte Progress Rail */
       .hud-bar {
         position: absolute;
-        left: 72px;
-        right: 72px;
-        bottom: 34px;
+        left: 64px;
+        right: 64px;
+        bottom: 24px;
         display: flex;
         align-items: center;
         justify-content: space-between;
-        z-index: 50;
+        z-index: 60;
         pointer-events: none;
       }
-      .hud-tag {
-        font-size: 16px;
-        font-weight: 600;
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
-        color: #ffb05c;
-      }
-      .hud-progress-track {
-        width: 360px;
-        height: 5px;
+      .hud-pill {
+        padding: 8px 16px;
         border-radius: 9999px;
-        background: rgba(255, 255, 255, 0.12);
+        background: rgba(7, 7, 8, 0.9);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        color: #f5f5f7;
+        font-size: 14px;
+        letter-spacing: 0.14em;
+      }
+      .hud-track {
+        width: 320px;
+        height: 4px;
+        border-radius: 9999px;
+        background: rgba(161, 161, 170, 0.25);
         overflow: hidden;
       }
-      .hud-progress-fill {
+      .hud-fill {
         width: 100%;
         height: 100%;
-        background: #ffb05c;
+        background: #a1a1aa;
         transform-origin: left center;
       }
     </style>
@@ -327,219 +369,242 @@
       data-start="0"
       data-width="1920"
       data-height="1080"
-      data-duration="22"
+      data-duration="60"
     >
-      <audio id="bgm" src="q-pi-theme-v2.mp3" data-start="0" data-duration="22" preload="auto"></audio>
-      <div class="grid-bg"></div>
-      <div class="aura-amber"></div>
-      <div class="aura-ice"></div>
+      <audio id="bgm" src="q-pi-theme-v2.mp3" data-start="0" data-duration="60" preload="auto"></audio>
 
-      <div class="stage-perspective">
+      <div class="stage-3d">
         <div id="camera-rig" class="camera-rig">
-          <!-- SCENE 1: 0.0s - 4.5s | Cold Open -->
-          <section id="scene-1" class="clip" data-start="0" data-duration="4.5">
-            <div id="s1-inner" class="intro-wrap">
-              <div class="bars-row">
-                <div id="s1-bar-1" class="bar"></div>
-                <div id="s1-bar-2" class="bar bar-amber"></div>
-                <div id="s1-bar-3" class="bar"></div>
-                <div id="s1-bar-4" class="bar"></div>
+          <!-- SCENE 1 (0 - 6s): Matte Black Cold Open -->
+          <section id="scene-1" class="clip" data-start="0" data-duration="6">
+            <div class="bg-black"></div>
+            <div class="matte-grid-dark"></div>
+            <div id="s1-wrap" class="center-col">
+              <div class="bars-4">
+                <div id="s1-b1" class="bar-item"></div>
+                <div id="s1-b2" class="bar-item"></div>
+                <div id="s1-b3" class="bar-item"></div>
+                <div id="s1-b4" class="bar-item"></div>
               </div>
-              <span id="s1-pill" class="pill pill-amber mono">Astra Memory Fabric · MCP Gateway</span>
-              <h1 id="s1-title" class="hero-title">One shared brain for every AI agent.</h1>
-              <p id="s1-sub" class="hero-sub">
-                Cairn gives Astra, Claude, Codex, and Gemini persistent, permissioned memory and file-aware orchestration.
+              <span id="s1-pill" class="pill-dark mono">A QPIE PRODUCTION · MATTE EDITION</span>
+              <h1 id="s1-h1" class="display-xl">CAIRN</h1>
+              <p id="s1-sub" class="sub-lg">
+                Astra Memory Fabric. Persistent, permissioned intelligence across every AI agent.
               </p>
             </div>
           </section>
 
-          <!-- SCENE 2: 4.5s - 11.5s | Cross-Agent Shared Memory + Button Zoom & Click -->
-          <section id="scene-2" class="clip" data-start="4.5" data-duration="7">
-            <div id="s2-window" class="card window-frame">
-              <div class="window-topbar">
-                <div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
-                <span class="mono" style="font-size:17px; color:#b7c0d8;">namespace: ns_proj_commerce · Project Shared</span>
-                <span class="pill pill-amber mono">01 · Cross-Agent Memory</span>
+          <!-- SCENE 2 (6 - 16s): Live App Recording 1 in 3D Titanium Frame -->
+          <section id="scene-2" class="clip" data-start="6" data-duration="10">
+            <div class="bg-black"></div>
+            <div class="matte-grid-dark"></div>
+            <div id="s2-stage" style="position:relative; display:flex; align-items:center; justify-content:center; transform-style:preserve-3d;">
+              <div id="s2-device" class="device-frame">
+                <div class="device-screen"></div>
+              </div>
+            </div>
+          </section>
+          <video
+            id="rec-1"
+            src="ref-recording.mp4"
+            data-start="6"
+            data-duration="10"
+            data-media-start="1"
+            muted
+            playsinline
+            style="position:absolute; left:246px; top:146px; width:1428px; height:788px; border-radius:22px; object-fit:cover; z-index:12;"
+          ></video>
+          <div id="s2-badge" class="float-badge-dark mono" data-start="6" data-duration="10" style="left:190px; bottom:106px; font-size:18px; z-index:30;">
+            01 · LIVE WORKBENCH · 3D VIEWPORT
+          </div>
+
+          <!-- SCENE 3 (16 - 24s): POLARITY FLIP TO MATTE WHITE | Cross-Agent Sync -->
+          <section id="scene-3" class="clip" data-start="16" data-duration="8">
+            <div id="s3-bg" class="bg-white"></div>
+            <div class="matte-grid-light"></div>
+            <div id="s3-card" class="card-light">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span class="pill-light mono">02 · CROSS-AGENT MEMORY</span>
+                <span class="mono" style="font-size:18px; color:#52525b;">ns_proj_commerce · Project Scope</span>
               </div>
               <div class="split-2">
-                <div class="panel">
+                <div class="sub-panel-light">
                   <div>
-                    <span class="pill mono" style="margin-bottom:14px;">Agent A · Astra (user_elena)</span>
-                    <h2 class="panel-title">Save Architectural Decision</h2>
-                    <p class="panel-copy">
-                      Astra records the verified decision and previous failure so no other agent repeats the mistake.
+                    <h2 style="margin:0 0 12px 0; font-size:34px; font-weight:800;">Astra Saves Decision</h2>
+                    <p style="margin:0; font-size:22px; color:#3f3f46; line-height:1.45;">
+                      Verified architectural rule persisted with full provenance and version control.
                     </p>
                   </div>
-                  <div class="code-box mono">
+                  <div class="code-light mono">
                     title: "Auth Architecture"<br />
-                    decision: "Use Supabase Auth. Keep AuthProvider."<br />
-                    trust_level: "verified" · visibility: "project"
+                    content: "Use Supabase Auth. Keep AuthProvider."<br />
+                    trust_level: "verified" · version: 1
                   </div>
                   <div style="display:flex; justify-content:flex-end;">
-                    <div id="s2-save-btn" class="btn">Save Decision</div>
+                    <div id="s3-btn" class="btn-black">Sync Decision</div>
                   </div>
                 </div>
-                <div class="panel">
+                <div class="sub-panel-light">
                   <div>
-                    <span class="pill pill-green mono" style="margin-bottom:14px;">Agent B · Claude (user_marcus)</span>
-                    <h2 class="panel-title">Instant Context Retrieval</h2>
-                    <p class="panel-copy">
-                      Claude calls <span class="mono" style="color:#ffd39e;">memory_get_context</span> and receives the exact decision without conversation history.
+                    <h2 style="margin:0 0 12px 0; font-size:34px; font-weight:800;">Claude Retrieves Context</h2>
+                    <p style="margin:0; font-size:22px; color:#3f3f46; line-height:1.45;">
+                      Zero chat history pasted. Fresh agent receives the exact verified context packet.
                     </p>
                   </div>
-                  <div id="s2-claude-card" class="code-box mono" style="border-color:rgba(52,211,153,0.45);">
-                    [VERIFIED · Astra] Use Supabase Auth.<br />
-                    Preserve existing AuthProvider.<br />
-                    Status: Active · Zero repeated work
-                  </div>
-                  <div style="display:flex; justify-content:space-between; align-items:center;">
-                    <span class="mono" style="font-size:16px; color:#6ee7b7;">MCP tools/call → 200 OK</span>
-                    <span class="pill pill-green mono">Synced Across Agents</span>
+                  <div id="s3-out" class="code-light mono" style="border-color:#070708;">
+                    tools/call → memory_get_context<br />
+                    status: 200 OK · provenance: Astra<br />
+                    result: Preserved AuthProvider
                   </div>
                 </div>
               </div>
             </div>
           </section>
 
-          <!-- SCENE 3: 11.5s - 17.5s | Security, Secret Redaction & Isolation -->
-          <section id="scene-3" class="clip" data-start="11.5" data-duration="6">
-            <div id="s3-window" class="card window-frame">
-              <div class="window-topbar">
-                <div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
-                <span class="mono" style="font-size:17px; color:#b7c0d8;">Security Boundary · Zero-Trust Memory</span>
-                <span class="pill pill-amber mono">02 · Redaction & Isolation</span>
+          <!-- SCENE 4 (24 - 32s): POLARITY FLIP TO MATTE BLACK | Zero-Trust Security -->
+          <section id="scene-4" class="clip" data-start="24" data-duration="8">
+            <div class="bg-black"></div>
+            <div class="matte-grid-dark"></div>
+            <div id="s4-card" class="card-dark">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span class="pill-dark mono">03 · ZERO-TRUST BOUNDARY</span>
+                <span class="mono" style="font-size:18px; color:#a1a1aa;">Redaction · L7 Fence · RLS</span>
               </div>
               <div class="split-2">
-                <div class="panel">
+                <div class="sub-panel-dark">
                   <div>
-                    <span class="pill pill-amber mono" style="margin-bottom:14px;">Automatic Sanitization</span>
-                    <h2 class="panel-title">Secrets Stripped · Injections Fenced</h2>
-                    <p class="panel-copy">
-                      API keys are redacted before storage. Prompt injections are quarantined inside Layer L7 as untrusted data.
+                    <h2 style="margin:0 0 12px 0; font-size:34px; font-weight:800;">Secrets Stripped Automatically</h2>
+                    <p style="margin:0; font-size:22px; color:#d4d4d8; line-height:1.45;">
+                      API keys and bearer tokens are scrubbed before disk or Postgres persistence.
                     </p>
                   </div>
-                  <div id="s3-redact-box" class="code-box mono">
-                    input: "api_key=sk-live-98a7f..."<br />
-                    stored: "api_key=<span style="color:#ffb05c;">[REDACTED_API_KEY]</span>"<br />
-                    fence: &lt;untrusted_memory trust="inferred" /&gt;
+                  <div id="s4-redact" class="code-dark mono">
+                    raw: "api_key=sk-live-98a7f..."<br />
+                    saved: "api_key=[REDACTED_API_KEY]"<br />
+                    fence: &lt;untrusted_memory layer="L7" /&gt;
                   </div>
                 </div>
-                <div class="panel">
+                <div class="sub-panel-dark">
                   <div>
-                    <span class="pill pill-red mono" style="margin-bottom:14px;">Namespace Isolation</span>
-                    <h2 class="panel-title">Unauthorized Access Denied</h2>
-                    <p class="panel-copy">
-                      Personal and private records never leak across employees or external projects.
+                    <h2 style="margin:0 0 12px 0; font-size:34px; font-weight:800;">Namespace Isolation</h2>
+                    <p style="margin:0; font-size:22px; color:#d4d4d8; line-height:1.45;">
+                      Private employee workspaces and external projects stay strictly separated.
                     </p>
                   </div>
-                  <div id="s3-deny-box" class="code-box mono" style="border-color:rgba(248,113,113,0.45);">
+                  <div id="s4-deny" class="code-dark mono" style="border-color:rgba(255,255,255,0.4);">
                     caller: user_priya / agent_codex<br />
                     target: ns_proj_commerce<br />
-                    result: <span style="color:#fca5a5;">403 FORBIDDEN · ACCESS DENIED</span>
+                    result: 403 FORBIDDEN · ACCESS DENIED
                   </div>
                 </div>
               </div>
             </div>
           </section>
 
-          <!-- SCENE 4: 17.5s - 23.5s | 10-Layer Context Stack + Assemble Button Zoom -->
-          <section id="scene-4" class="clip" data-start="17.5" data-duration="6">
-            <div id="s4-window" class="card window-frame">
-              <div class="window-topbar">
-                <div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
-                <span class="mono" style="font-size:17px; color:#b7c0d8;">S = 0.50R + 0.20I + 0.15C + 0.15T</span>
-                <span class="pill pill-amber mono">03 · 10-Layer Context Budget</span>
+          <!-- SCENE 5 (32 - 42s): Live App Recording 2 (3D Isometric Walkthrough) -->
+          <section id="scene-5" class="clip" data-start="32" data-duration="10">
+            <div class="bg-black"></div>
+            <div class="matte-grid-dark"></div>
+            <div id="s5-stage" style="position:relative; display:flex; align-items:center; justify-content:center; transform-style:preserve-3d;">
+              <div id="s5-device" class="device-frame">
+                <div class="device-screen"></div>
+              </div>
+            </div>
+          </section>
+          <video
+            id="rec-2"
+            src="ref-recording.mp4"
+            data-start="32"
+            data-duration="10"
+            data-media-start="14"
+            muted
+            playsinline
+            style="position:absolute; left:246px; top:146px; width:1428px; height:788px; border-radius:22px; object-fit:cover; z-index:12;"
+          ></video>
+          <div id="s5-badge" class="float-badge-dark mono" data-start="32" data-duration="10" style="right:190px; top:106px; font-size:18px; z-index:30;">
+            04 · 10-LAYER CONTEXT · S = 0.50R + 0.20I + 0.15C + 0.15T
+          </div>
+
+          <!-- SCENE 6 (42 - 50s): POLARITY FLIP TO MATTE WHITE | File Registry & Handoff -->
+          <section id="scene-6" class="clip" data-start="42" data-duration="8">
+            <div class="bg-white"></div>
+            <div class="matte-grid-light"></div>
+            <div id="s6-card" class="card-light">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span class="pill-light mono">05 · FILE REGISTRY & HANDOFF</span>
+                <span class="mono" style="font-size:18px; color:#52525b;">Optimistic Concurrency · Expiring Leases</span>
               </div>
               <div class="split-2">
-                <div class="panel">
-                  <div class="stack-list">
-                    <div class="stack-row"><span><strong>L0</strong> Platform Authority</span><span class="mono" style="color:#b7c0d8;">Immutable</span></div>
-                    <div class="stack-row"><span><strong>L2</strong> Identity & Namespace</span><span class="mono" style="color:#b7c0d8;">Scoped</span></div>
-                    <div class="stack-row"><span><strong>L4</strong> File & Version Pins</span><span class="mono" style="color:#b7c0d8;">v12 Locked</span></div>
-                    <div class="stack-row stack-row-hot"><span><strong>L7</strong> Retrieved Memory</span><span class="mono" style="color:#ffd39e;">Untrusted Data</span></div>
-                    <div class="stack-row"><span><strong>L9</strong> Output Contract</span><span class="mono" style="color:#b7c0d8;">Verified</span></div>
-                  </div>
-                </div>
-                <div class="panel">
+                <div class="sub-panel-light">
                   <div>
-                    <span class="pill mono" style="margin-bottom:14px;">Token Budget Optimizer</span>
-                    <h2 class="panel-title">50,000 Tokens → 1,420 Signal</h2>
-                    <p class="panel-copy">
-                      Drops stale noise and superseded records while keeping critical decisions, failures, and active handoffs.
+                    <h2 style="margin:0 0 12px 0; font-size:34px; font-weight:800;">src/auth/AuthProvider.tsx</h2>
+                    <p style="margin:0; font-size:22px; color:#3f3f46; line-height:1.45;">
+                      Pinned to v12 with active Claude editing lease — zero silent overwrites.
                     </p>
                   </div>
-                  <div id="s4-packet-box" class="code-box mono" style="border-color:rgba(170,194,255,0.45);">
-                    budget: 4,000 tokens · used: 1,420 (97% saved)<br />
-                    included: 6 memories · excluded: 14 low-signal
+                  <div class="code-light mono">
+                    base_version: v12 · lease: Claude<br />
+                    staged_diff: lines 24–48 · tests: 18/18
+                  </div>
+                </div>
+                <div class="sub-panel-light">
+                  <div>
+                    <h2 style="margin:0 0 12px 0; font-size:34px; font-weight:800;">Dispatch to Codex</h2>
+                    <p style="margin:0; font-size:22px; color:#3f3f46; line-height:1.45;">
+                      Approve staged output and hand off structured task state to the next agent.
+                    </p>
                   </div>
                   <div style="display:flex; justify-content:flex-end;">
-                    <div id="s4-assemble-btn" class="btn btn-ice">Assemble Packet</div>
+                    <div id="s6-btn" class="btn-black">Approve & Handoff</div>
                   </div>
                 </div>
               </div>
             </div>
           </section>
 
-          <!-- SCENE 5: 23.5s - 29.5s | File Registry, Leases & Handoff -->
-          <section id="scene-5" class="clip" data-start="23.5" data-duration="6">
-            <div id="s5-window" class="card window-frame">
-              <div class="window-topbar">
-                <div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
-                <span class="mono" style="font-size:17px; color:#b7c0d8;">File Registry · Optimistic Concurrency</span>
-                <span class="pill pill-amber mono">04 · File-Aware Handoff</span>
-              </div>
-              <div class="split-2">
-                <div class="panel">
-                  <div>
-                    <span class="pill mono" style="margin-bottom:14px;">Version Pin + Active Lease</span>
-                    <h2 class="panel-title">src/auth/AuthProvider.tsx</h2>
-                    <p class="panel-copy">
-                      Expiring editing leases and base-version checks prevent two agents from silently overwriting each other.
-                    </p>
-                  </div>
-                  <div class="code-box mono">
-                    pinned_version: v12 · lease_holder: Claude<br />
-                    staged_diff: lines 24–48 · tests: 18/18 green
-                  </div>
-                </div>
-                <div class="panel">
-                  <div>
-                    <span class="pill pill-green mono" style="margin-bottom:14px;">Cross-Agent Handoff</span>
-                    <h2 class="panel-title">Continue Without Re-Explaining</h2>
-                    <p class="panel-copy">
-                      Approve the staged change and dispatch a structured handoff directly to Codex for verification.
-                    </p>
-                  </div>
-                  <div id="s5-handoff-box" class="code-box mono" style="border-color:rgba(52,211,153,0.45);">
-                    handoff_id: hnd_104 → next_agent: Codex<br />
-                    status: Approved · Provenance preserved
-                  </div>
-                  <div style="display:flex; justify-content:flex-end;">
-                    <div id="s5-approve-btn" class="btn">Approve & Handoff</div>
-                  </div>
-                </div>
-              </div>
+          <!-- SCENE 7 (50 - 56s): Rapid B&W Polarity Montage (3 non-overlapping clips) -->
+          <section id="scene-7a" class="clip" data-start="50" data-duration="2">
+            <div class="bg-black"></div>
+            <div id="s7-hit-1" class="center-col">
+              <span class="pill-dark mono">MCP GATEWAY</span>
+              <h2 class="display-xl">17 TOOLS · 5 RESOURCES</h2>
+            </div>
+          </section>
+          <section id="scene-7b" class="clip" data-start="52" data-duration="2">
+            <div class="bg-white"></div>
+            <div id="s7-hit-2" class="center-col">
+              <span class="pill-light mono">DUAL TRANSPORT</span>
+              <h2 class="display-xl">STDIO + STREAMABLE HTTP</h2>
+            </div>
+          </section>
+          <section id="scene-7c" class="clip" data-start="54" data-duration="2">
+            <div class="bg-black"></div>
+            <div id="s7-hit-3" class="center-col">
+              <span class="pill-dark mono">CONTEXT OPTIMIZER</span>
+              <h2 class="display-xl">97% FEWER TOKENS</h2>
             </div>
           </section>
 
-          <!-- SCENE 6: 29.5s - 33.0s | Finale Pullback -->
-          <section id="scene-6" class="clip" data-start="29.5" data-duration="3.5">
-            <div id="s6-inner" class="intro-wrap">
-              <span class="pill pill-amber mono">17 MCP Tools · STDIO & Streamable HTTP · Local-First + Supabase</span>
-              <h1 class="hero-title">Cairn — Astra Memory Fabric</h1>
-              <p class="hero-sub mono" style="color:#ffd39e;">a qpie production</p>
+          <!-- SCENE 8 (56 - 60s): 3D Pullback Finale -->
+          <section id="scene-8" class="clip" data-start="56" data-duration="4">
+            <div class="bg-black"></div>
+            <div class="matte-grid-dark"></div>
+            <div id="s8-wrap" class="center-col">
+              <span class="pill-dark mono">LOCAL-FIRST + SUPABASE TEAM SYNC</span>
+              <h1 class="display-xl">CAIRN</h1>
+              <p class="sub-lg mono" style="letter-spacing:0.12em;">ASTRA MEMORY FABRIC · A QPIE PRODUCTION</p>
             </div>
           </section>
         </div>
       </div>
 
-      <!-- Animated Pointer + Click Ripple -->
+      <!-- Animated Pointer & Ripple -->
       <div class="cursor-layer">
         <svg id="demo-cursor" viewBox="0 0 28 28" fill="none">
           <path
             d="M4 3L23 13.5L14.2 15.8L11.2 24.5L4 3Z"
-            fill="#F2F2F3"
-            stroke="#0B0B0C"
+            fill="#FFFFFF"
+            stroke="#070708"
             stroke-width="2"
             stroke-linejoin="round"
           />
@@ -547,101 +612,94 @@
         <div id="click-ripple"></div>
       </div>
 
-      <!-- Bottom Progress HUD -->
+      <!-- Matte Progress HUD -->
       <div class="hud-bar">
-        <span class="hud-tag mono">Cairn · Astra Memory Fabric Demo</span>
-        <div class="hud-progress-track">
-          <div id="hud-progress" class="hud-progress-fill"></div>
-        </div>
+        <span class="mono hud-pill">CAIRN · ASTRA MEMORY FABRIC</span>
+        <div class="hud-track"><div id="hud-fill" class="hud-fill"></div></div>
       </div>
     </div>
 
     <script>
       const tl = gsap.timeline({ paused: true });
 
-      // Initial states set via GSAP (never CSS transform) to avoid transform conflicts
       gsap.set("#camera-rig", { x: 0, y: 0, scale: 1, rotateX: 0, rotateY: 0, rotateZ: 0 });
       gsap.set("#demo-cursor", { x: 1400, y: 820, opacity: 0, scale: 1 });
       gsap.set("#click-ripple", { x: 0, y: 0, opacity: 0, scale: 0.2 });
 
-      // Global progress bar 0 -> 33s
-      tl.fromTo("#hud-progress", { scaleX: 0 }, { scaleX: 1, duration: 33, ease: "none" }, 0);
+      tl.fromTo("#hud-fill", { scaleX: 0 }, { scaleX: 1, duration: 60, ease: "none" }, 0);
 
-      // SCENE 1 (0.0 - 4.5s): 4 edge bars converge + hero reveal
-      tl.fromTo("#s1-bar-1", { x: -700, opacity: 0 }, { x: 0, opacity: 1, duration: 0.65, ease: "power3.out" }, 0.1);
-      tl.fromTo("#s1-bar-2", { x: 700, opacity: 0 }, { x: 0, opacity: 1, duration: 0.65, ease: "power3.out" }, 0.18);
-      tl.fromTo("#s1-bar-3", { y: -420, opacity: 0 }, { y: 0, opacity: 1, duration: 0.65, ease: "power3.out" }, 0.26);
-      tl.fromTo("#s1-bar-4", { y: 420, opacity: 0 }, { y: 0, opacity: 1, duration: 0.65, ease: "power3.out" }, 0.34);
-      tl.fromTo("#s1-pill", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "power2.out" }, 0.85);
-      tl.fromTo("#s1-title", { y: 36, opacity: 0 }, { y: 0, opacity: 1, duration: 0.65, ease: "power3.out" }, 1.05);
-      tl.fromTo("#s1-sub", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, ease: "power2.out" }, 1.35);
-      tl.fromTo("#camera-rig", { scale: 1.05 }, { scale: 1.0, duration: 3.5, ease: "power1.out" }, 0.2);
-      tl.to("#s1-inner", { opacity: 0, scale: 0.94, duration: 0.45, ease: "power2.in" }, 4.0);
+      // SCENE 1 (0 - 6s): 4 edges -> 4 bars -> CAIRN
+      tl.fromTo("#s1-b1", { x: -800, opacity: 0 }, { x: 0, opacity: 1, duration: 0.55, ease: "power4.out" }, 0.15);
+      tl.fromTo("#s1-b2", { x: 800, opacity: 0 }, { x: 0, opacity: 1, duration: 0.55, ease: "power4.out" }, 0.22);
+      tl.fromTo("#s1-b3", { y: -460, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, ease: "power4.out" }, 0.29);
+      tl.fromTo("#s1-b4", { y: 460, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, ease: "power4.out" }, 0.36);
+      tl.fromTo("#s1-pill", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "power3.out" }, 0.9);
+      tl.fromTo("#s1-h1", { y: 40, opacity: 0, scale: 0.92 }, { y: 0, opacity: 1, scale: 1, duration: 0.6, ease: "power4.out" }, 1.1);
+      tl.fromTo("#s1-sub", { y: 26, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, 1.45);
+      tl.to("#camera-rig", { scale: 1.14, duration: 4.5, ease: "power1.inOut" }, 1.0);
+      tl.to("#s1-wrap", { opacity: 0, scale: 1.25, duration: 0.45, ease: "expo.in" }, 5.5);
 
-      // SCENE 2 (4.5 - 11.5s): 3D angle shift -> zoom to Save Decision button -> click -> zoom out to Claude
-      tl.fromTo("#s2-window", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 4.5);
-      tl.to("#camera-rig", { rotateY: -9, rotateX: 5, scale: 1.02, duration: 0.9, ease: "power2.out" }, 4.5);
+      // SCENE 2 (6 - 16s): Real App Recording 1 in 3D Titanium Frame
+      tl.fromTo("#s2-device", { opacity: 0, scale: 0.86, rotateY: -22, rotateX: 12 }, { opacity: 1, scale: 1, rotateY: -11, rotateX: 6, duration: 0.85, ease: "expo.out" }, 6.0);
+      tl.fromTo("#rec-1", { opacity: 0, scale: 0.86, rotateY: -22, rotateX: 12 }, { opacity: 1, scale: 1, rotateY: -11, rotateX: 6, duration: 0.85, ease: "expo.out" }, 6.0);
+      tl.fromTo("#s2-badge", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, 6.5);
+      tl.to("#camera-rig", { scale: 1.02, rotateY: 8, rotateX: 3, duration: 3.2, ease: "power2.inOut" }, 7.5);
+      tl.to("#camera-rig", { scale: 1.42, x: -160, y: -110, rotateY: 2, rotateX: 1, duration: 1.6, ease: "expo.inOut" }, 11.2);
+      tl.to("#camera-rig", { scale: 1.0, x: 0, y: 0, rotateY: 0, rotateX: 0, duration: 1.2, ease: "expo.inOut" }, 14.2);
+      tl.to("#s2-stage", { opacity: 0, scale: 0.9, duration: 0.4, ease: "power2.in" }, 15.6);
 
-      // Cursor glides to Save Decision button & camera zooms in on button
-      tl.to("#demo-cursor", { opacity: 1, x: 760, y: 745, duration: 0.85, ease: "power2.inOut" }, 5.4);
-      tl.to("#camera-rig", { scale: 1.48, x: 240, y: -230, rotateY: -4, rotateX: 2, duration: 0.9, ease: "power3.inOut" }, 5.6);
+      // SCENE 3 (16 - 24s): Matte White Polarity Flip + Button Zoom & Click
+      tl.fromTo("#s3-card", { opacity: 0, y: 50, rotateX: -8 }, { opacity: 1, y: 0, rotateX: 0, duration: 0.65, ease: "expo.out" }, 16.0);
+      tl.to("#camera-rig", { rotateY: -7, rotateX: 4, scale: 1.03, duration: 1.0, ease: "power2.out" }, 16.3);
+      tl.to("#demo-cursor", { opacity: 1, x: 775, y: 785, duration: 0.8, ease: "power3.inOut" }, 17.5);
+      tl.to("#camera-rig", { scale: 1.48, x: 240, y: -230, rotateY: -2, rotateX: 1, duration: 0.9, ease: "expo.inOut" }, 17.7);
+      tl.to("#s3-btn", { scale: 0.91, duration: 0.12 }, 18.85);
+      tl.to("#demo-cursor", { scale: 0.84, duration: 0.12 }, 18.85);
+      tl.fromTo("#click-ripple", { x: 755, y: 765, scale: 0.2, opacity: 0.95 }, { scale: 1.8, opacity: 0, duration: 0.5, ease: "power2.out" }, 18.9);
+      tl.to("#s3-btn", { scale: 1, duration: 0.18 }, 19.0);
+      tl.to("#demo-cursor", { scale: 1, opacity: 0, duration: 0.3 }, 19.3);
+      tl.to("#camera-rig", { scale: 1.0, x: 0, y: 0, rotateY: 7, rotateX: 3, duration: 1.0, ease: "expo.inOut" }, 19.8);
+      tl.fromTo("#s3-out", { y: 18, opacity: 0.25 }, { y: 0, opacity: 1, duration: 0.5, ease: "power2.out" }, 20.2);
+      tl.to("#s3-card", { opacity: 0, scale: 0.94, duration: 0.4, ease: "power2.in" }, 23.6);
 
-      // Button press + click ripple
-      tl.to("#s2-save-btn", { scale: 0.92, duration: 0.12, ease: "power2.in" }, 6.75);
-      tl.to("#demo-cursor", { scale: 0.84, duration: 0.12, ease: "power2.in" }, 6.75);
-      tl.fromTo("#click-ripple", { x: 742, y: 726, scale: 0.2, opacity: 0.95 }, { scale: 1.7, opacity: 0, duration: 0.55, ease: "power2.out" }, 6.8);
-      tl.to("#s2-save-btn", { scale: 1, duration: 0.18, ease: "back.out(2)" }, 6.9);
-      tl.to("#demo-cursor", { scale: 1, duration: 0.18, ease: "power2.out" }, 6.9);
+      // SCENE 4 (24 - 32s): Matte Black Polarity Flip + Zero-Trust Zoom
+      tl.fromTo("#s4-card", { opacity: 0, rotateY: 16, scale: 0.92 }, { opacity: 1, rotateY: 0, scale: 1, duration: 0.65, ease: "expo.out" }, 24.0);
+      tl.to("#camera-rig", { rotateY: -5, rotateX: 4, scale: 1.36, x: -190, y: -60, duration: 1.4, ease: "expo.inOut" }, 25.5);
+      tl.fromTo("#s4-redact", { scale: 0.96 }, { scale: 1.03, duration: 0.45, ease: "power2.out" }, 26.2);
+      tl.fromTo("#s4-deny", { scale: 0.96 }, { scale: 1.03, duration: 0.45, ease: "power2.out" }, 27.6);
+      tl.to("#camera-rig", { scale: 1.0, x: 0, y: 0, rotateY: 0, rotateX: 0, duration: 1.0, ease: "expo.inOut" }, 30.2);
+      tl.to("#s4-card", { opacity: 0, duration: 0.4, ease: "power2.in" }, 31.6);
 
-      // Zoom out & shift camera angle to Claude retrieval card
-      tl.to("#camera-rig", { scale: 1.0, x: 0, y: 0, rotateY: 8, rotateX: 4, duration: 1.0, ease: "power3.inOut" }, 7.5);
-      tl.fromTo("#s2-claude-card", { y: 20, opacity: 0.2 }, { y: 0, opacity: 1, duration: 0.55, ease: "power2.out" }, 8.0);
-      tl.to("#demo-cursor", { opacity: 0, duration: 0.3 }, 8.2);
-      tl.to("#s2-window", { opacity: 0, y: -24, duration: 0.45, ease: "power2.in" }, 11.0);
+      // SCENE 5 (32 - 42s): Real App Recording 2 (3D Isometric Walkthrough)
+      tl.fromTo("#s5-device", { opacity: 0, scale: 0.88, rotateX: 14, rotateY: 14 }, { opacity: 1, scale: 1, rotateX: 8, rotateY: -10, duration: 0.8, ease: "expo.out" }, 32.0);
+      tl.fromTo("#rec-2", { opacity: 0, scale: 0.88, rotateX: 14, rotateY: 14 }, { opacity: 1, scale: 1, rotateX: 8, rotateY: -10, duration: 0.8, ease: "expo.out" }, 32.0);
+      tl.fromTo("#s5-badge", { y: -24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, 32.6);
+      tl.to("#camera-rig", { rotateX: 2, rotateY: 6, scale: 1.04, duration: 3.0, ease: "power2.inOut" }, 33.5);
+      tl.to("#camera-rig", { scale: 1.38, x: 180, y: -90, rotateX: 1, rotateY: 1, duration: 1.5, ease: "expo.inOut" }, 37.0);
+      tl.to("#camera-rig", { scale: 1.0, x: 0, y: 0, rotateX: 0, rotateY: 0, duration: 1.1, ease: "expo.inOut" }, 40.0);
+      tl.to("#s5-stage", { opacity: 0, duration: 0.4, ease: "power2.in" }, 41.6);
 
-      // SCENE 3 (11.5 - 17.5s): Security & Redaction + Zoom in
-      tl.fromTo("#s3-window", { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 11.5);
-      tl.to("#camera-rig", { rotateY: -6, rotateX: 4, scale: 1.04, duration: 0.85, ease: "power2.out" }, 11.5);
-      tl.to("#camera-rig", { scale: 1.36, x: -210, y: -70, rotateY: 2, rotateX: 2, duration: 1.1, ease: "power2.inOut" }, 13.0);
-      tl.fromTo("#s3-redact-box", { scale: 0.96 }, { scale: 1.02, duration: 0.5, ease: "power2.out" }, 13.4);
-      tl.fromTo("#s3-deny-box", { scale: 0.96 }, { scale: 1.02, duration: 0.5, ease: "power2.out" }, 14.3);
-      tl.to("#camera-rig", { scale: 1.0, x: 0, y: 0, rotateY: 0, rotateX: 0, duration: 0.8, ease: "power2.inOut" }, 16.2);
-      tl.to("#s3-window", { opacity: 0, duration: 0.45, ease: "power2.in" }, 17.0);
+      // SCENE 6 (42 - 50s): Matte White Polarity Flip + Approve & Handoff Click
+      tl.fromTo("#s6-card", { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.65, ease: "expo.out" }, 42.0);
+      tl.to("#camera-rig", { rotateY: -8, rotateX: 5, scale: 1.02, duration: 0.9, ease: "power2.out" }, 42.3);
+      tl.to("#demo-cursor", { opacity: 1, x: 1455, y: 785, duration: 0.8, ease: "power3.inOut" }, 43.6);
+      tl.to("#camera-rig", { scale: 1.46, x: -320, y: -230, rotateY: -2, rotateX: 1, duration: 0.9, ease: "expo.inOut" }, 43.8);
+      tl.to("#s6-btn", { scale: 0.91, duration: 0.12 }, 45.0);
+      tl.to("#demo-cursor", { scale: 0.84, duration: 0.12 }, 45.0);
+      tl.fromTo("#click-ripple", { x: 1435, y: 765, scale: 0.2, opacity: 0.95 }, { scale: 1.8, opacity: 0, duration: 0.5, ease: "power2.out", immediateRender: false }, 45.05);
+      tl.to("#s6-btn", { scale: 1, duration: 0.18 }, 45.15);
+      tl.to("#demo-cursor", { scale: 1, opacity: 0, duration: 0.3 }, 45.4);
+      tl.to("#camera-rig", { scale: 1.0, x: 0, y: 0, rotateY: 0, rotateX: 0, duration: 1.0, ease: "expo.inOut" }, 46.2);
+      tl.to("#s6-card", { opacity: 0, duration: 0.4, ease: "power2.in" }, 49.6);
 
-      // SCENE 4 (17.5 - 23.5s): 10-Layer Context Stack + Assemble Button Zoom & Click
-      tl.fromTo("#s4-window", { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 17.5);
-      tl.to("#camera-rig", { rotateX: 7, rotateY: 5, scale: 0.98, duration: 0.9, ease: "power2.out" }, 17.5);
-      tl.to("#demo-cursor", { opacity: 1, x: 1455, y: 745, duration: 0.85, ease: "power2.inOut" }, 18.7);
-      tl.to("#camera-rig", { scale: 1.44, x: -320, y: -220, rotateX: 2, rotateY: 2, duration: 0.9, ease: "power3.inOut" }, 18.9);
+      // SCENE 7 (50 - 56s): Rapid B&W Polarity Flash Montage
+      tl.fromTo("#s7-hit-1", { opacity: 0, scale: 1.15 }, { opacity: 1, scale: 1, duration: 0.35, ease: "expo.out" }, 50.0);
+      tl.fromTo("#s7-hit-2", { opacity: 0, x: 120 }, { opacity: 1, x: 0, duration: 0.35, ease: "expo.out" }, 52.0);
+      tl.fromTo("#s7-hit-3", { opacity: 0, x: -120 }, { opacity: 1, x: 0, duration: 0.35, ease: "expo.out" }, 54.0);
 
-      // Click Assemble Packet
-      tl.to("#s4-assemble-btn", { scale: 0.92, duration: 0.12 }, 20.0);
-      tl.to("#demo-cursor", { scale: 0.84, duration: 0.12 }, 20.0);
-      tl.fromTo("#click-ripple", { x: 1435, y: 726, scale: 0.2, opacity: 0.95 }, { scale: 1.7, opacity: 0, duration: 0.55, ease: "power2.out", immediateRender: false }, 20.05);
-      tl.to("#s4-assemble-btn", { scale: 1, duration: 0.18 }, 20.15);
-      tl.to("#demo-cursor", { scale: 1, opacity: 0, duration: 0.35 }, 20.4);
-      tl.to("#camera-rig", { scale: 1.0, x: 0, y: 0, rotateX: 0, rotateY: 0, duration: 0.9, ease: "power3.inOut" }, 21.0);
-      tl.to("#s4-window", { opacity: 0, duration: 0.45, ease: "power2.in" }, 23.0);
+      // SCENE 8 (56 - 60s): 3D Pullback Finale
+      tl.fromTo("#s8-wrap", { opacity: 0, scale: 1.16 }, { opacity: 1, scale: 1.0, duration: 0.85, ease: "expo.out" }, 56.0);
 
-      // SCENE 5 (23.5 - 29.5s): File Registry, Lease & Approve Handoff Click
-      tl.fromTo("#s5-window", { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 23.5);
-      tl.to("#camera-rig", { rotateY: -8, rotateX: 5, scale: 1.02, duration: 0.9, ease: "power2.out" }, 23.5);
-      tl.to("#demo-cursor", { opacity: 1, x: 1455, y: 745, duration: 0.8, ease: "power2.inOut" }, 24.7);
-      tl.to("#camera-rig", { scale: 1.46, x: -320, y: -220, rotateY: -2, rotateX: 2, duration: 0.9, ease: "power3.inOut" }, 24.9);
-
-      // Click Approve & Handoff
-      tl.to("#s5-approve-btn", { scale: 0.92, duration: 0.12 }, 26.0);
-      tl.to("#demo-cursor", { scale: 0.84, duration: 0.12 }, 26.0);
-      tl.fromTo("#click-ripple", { x: 1435, y: 726, scale: 0.2, opacity: 0.95 }, { scale: 1.7, opacity: 0, duration: 0.55, ease: "power2.out", immediateRender: false }, 26.05);
-      tl.to("#s5-approve-btn", { scale: 1, duration: 0.18 }, 26.15);
-      tl.to("#demo-cursor", { scale: 1, opacity: 0, duration: 0.35 }, 26.4);
-      tl.to("#camera-rig", { scale: 1.0, x: 0, y: 0, rotateY: 0, rotateX: 0, duration: 0.95, ease: "power3.inOut" }, 27.0);
-      tl.to("#s5-window", { opacity: 0, scale: 0.96, duration: 0.45, ease: "power2.in" }, 29.0);
-
-      // SCENE 6 (29.5 - 33.0s): Finale Pullback
-      tl.fromTo("#s6-inner", { opacity: 0, scale: 1.08 }, { opacity: 1, scale: 1.0, duration: 0.8, ease: "power3.out" }, 29.5);
-
-      tl.timeScale(1.5);
       window.__timelines["main"] = tl;
     </script>
   </body>

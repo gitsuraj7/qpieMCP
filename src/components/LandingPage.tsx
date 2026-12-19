@@ -687,6 +687,9 @@ export function LandingPage({ onOpenDashboard, onOpenSignIn, onNotice }: Landing
             </Reveal>
           </div>
         </section>
+
+        {/* 7. DEMO SHOWCASE VIDEO (muted initially; unmutes & ducks site music on play; mutes on scroll up) */}
+        <DemoVideoEndingSection />
       </main>
 
       <footer className="relative z-10 border-t border-white/[0.07] py-8 px-4 sm:px-6 lg:px-8">
@@ -710,5 +713,103 @@ export function LandingPage({ onOpenDashboard, onOpenSignIn, onNotice }: Landing
         </div>
       </footer>
     </div>
+  );
+}
+
+function DemoVideoEndingSection() {
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const [videoMuted, setVideoMuted] = useState(true);
+
+  const notifySiteMusic = (active: boolean) => {
+    window.dispatchEvent(new CustomEvent('cairn-video-audio', { detail: { active } }));
+  };
+
+  useEffect(() => {
+    const el = videoRef.current;
+    if (!el) return;
+    el.muted = true;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (!entry) return;
+        // When user scrolls up / leaves the video section, mute video and restore site music
+        if (!entry.isIntersecting && el) {
+          if (!el.muted) {
+            el.muted = true;
+            setVideoMuted(true);
+          }
+          notifySiteMusic(false);
+        }
+      },
+      { threshold: 0.2 },
+    );
+
+    observer.observe(el);
+    return () => {
+      observer.disconnect();
+      notifySiteMusic(false);
+    };
+  }, []);
+
+  return (
+    <section id="demo-video" className="pb-20 sm:pb-28 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-5xl">
+        <Reveal>
+          <div className="rounded-[24px] border border-white/[0.10] bg-[#111114]/80 backdrop-blur-md p-4 sm:p-6 shadow-2xl">
+            <div className="flex flex-wrap items-center justify-between gap-3 px-2 pb-4">
+              <div>
+                <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#8E8E93]">
+                  40s Matte 3D Showcase
+                </p>
+                <h3 className="mt-1 text-lg sm:text-xl font-semibold text-[#F2F2F3]">
+                  Watch Cairn in action
+                </h3>
+              </div>
+              <span className="rounded-full border border-white/[0.10] bg-[#18181D] px-3 py-1 font-mono text-[11px] text-[#A1A1AA]">
+                {videoMuted ? 'Muted until played' : 'Video audio active'}
+              </span>
+            </div>
+
+            <div className="overflow-hidden rounded-2xl border border-white/[0.08] bg-[#070708]">
+              <video
+                ref={videoRef}
+                src="/cairn-demo.mp4"
+                controls
+                muted
+                playsInline
+                preload="metadata"
+                onPlay={() => {
+                  const el = videoRef.current;
+                  if (!el) return;
+                  el.muted = false;
+                  el.volume = 0.85;
+                  setVideoMuted(false);
+                  notifySiteMusic(true);
+                }}
+                onPause={() => {
+                  notifySiteMusic(false);
+                }}
+                onEnded={() => {
+                  const el = videoRef.current;
+                  if (el) {
+                    el.muted = true;
+                  }
+                  setVideoMuted(true);
+                  notifySiteMusic(false);
+                }}
+                onVolumeChange={() => {
+                  const el = videoRef.current;
+                  if (!el) return;
+                  setVideoMuted(el.muted);
+                  notifySiteMusic(!el.paused && !el.muted);
+                }}
+                className="w-full aspect-video object-cover block"
+              />
+            </div>
+          </div>
+        </Reveal>
+      </div>
+    </section>
   );
 }

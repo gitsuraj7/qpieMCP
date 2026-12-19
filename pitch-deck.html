@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cairn · Astra Memory Fabric — Studio1 Buildathon 2026 Pitch Deck</title>
+    <style>
+      @page {
+        size: 13.333in 7.5in;
+        margin: 0;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: #e5e5e8;
+        color: #111113;
+        font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .deck {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 24px;
+        padding: 24px 0;
+      }
+      .slide {
+        position: relative;
+        width: 1280px;
+        height: 720px;
+        background: #ffffff;
+        padding: 36px 56px 32px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        overflow: hidden;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
+        page-break-after: always;
+        break-after: page;
+      }
+      .slide:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+      @media print {
+        body {
+          background: #ffffff;
+        }
+        .deck {
+          gap: 0;
+          padding: 0;
+        }
+        .slide {
+          width: 13.333in;
+          height: 7.5in;
+          box-shadow: none;
+        }
+        .nav-hint {
+          display: none !important;
+        }
+      }
+
+      /* Header & Footer matching Studio1 Buildathon Template */
+      .slide-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .brand-left {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 18px;
+        font-weight: 700;
+        color: #111113;
+      }
+      .brand-badge {
+        width: 26px;
+        height: 26px;
+        border-radius: 6px;
+        background: #f26522;
+        color: #ffffff;
+        display: grid;
+        place-items: center;
+        font-weight: 800;
+        font-size: 15px;
+      }
+      .brand-right {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 15px;
+        color: #71717a;
+        font-weight: 600;
+      }
+      .studio1-mark {
+        width: 22px;
+        height: 22px;
+        border-radius: 5px;
+        background: #f26522;
+        color: #ffffff;
+        display: grid;
+        place-items: center;
+        font-weight: 800;
+        font-size: 12px;
+      }
+      .slide-foot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 13px;
+        color: #8e8e93;
+        font-weight: 500;
+      }
+      .kicker {
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: #f26522;
+        margin: 0 0 8px 0;
+      }
+      h1 {
+        margin: 0;
+        font-size: 62px;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        color: #111113;
+      }
+      h2 {
+        margin: 0;
+        font-size: 46px;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        color: #111113;
+      }
+      .mono {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      }
+      .card-muted {
+        background: #f5f5f7;
+        border-radius: 18px;
+        padding: 28px 30px;
+      }
+      .split-main {
+        display: grid;
+        grid-template-columns: 1.15fr 0.95fr;
+        gap: 44px;
+        align-items: center;
+        flex: 1;
+        margin: 10px 0;
+      }
+      .item-row {
+        display: flex;
+        align-items: flex-start;
+        gap: 18px;
+        margin-bottom: 22px;
+      }
+      .item-num {
+        font-family: ui-monospace, monospace;
+        font-size: 15px;
+        font-weight: 700;
+        color: #f26522;
+        padding-top: 4px;
+      }
+      .item-title {
+        font-size: 20px;
+        font-weight: 700;
+        margin: 0 0 4px 0;
+        color: #111113;
+      }
+      .item-desc {
+        font-size: 16px;
+        line-height: 1.45;
+        color: #52525b;
+        margin: 0;
+      }
+      .bullet-sq {
+        width: 11px;
+        height: 11px;
+        border-radius: 3px;
+        background: #f26522;
+        margin-top: 6px;
+        flex-shrink: 0;
+      }
+      .shot-frame {
+        border-radius: 18px;
+        overflow: hidden;
+        border: 1px solid #e4e4e7;
+        background: #0b0b0c;
+        box-shadow: 0 18px 45px rgba(0, 0, 0, 0.12);
+      }
+      .shot-frame img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      .cols-3 {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+        margin: 24px 0 18px;
+      }
+      .stat-big {
+        font-size: 56px;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        margin: 0 0 10px 0;
+        color: #111113;
+      }
+      .check-box {
+        width: 20px;
+        height: 20px;
+        border-radius: 5px;
+        border: 2px solid #f26522;
+        flex-shrink: 0;
+      }
+      .nav-hint {
+        position: fixed;
+        bottom: 14px;
+        right: 18px;
+        background: rgba(17, 17, 19, 0.85);
+        color: #fff;
+        font-size: 12px;
+        padding: 6px 12px;
+        border-radius: 9999px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="deck">
+      <!-- SLIDE 01 / 07: COVER -->
+      <section class="slide">
+        <div class="slide-head">
+          <div class="brand-left"><span class="brand-badge">B</span> Buildathon</div>
+          <div class="brand-right">by <span class="studio1-mark">S1</span> Studio1</div>
+        </div>
+
+        <div style="text-align:center; max-width:860px; margin:0 auto;">
+          <p class="kicker" style="margin-bottom:14px;">BUILDATHON 2026 · FINAL DEMO</p>
+          <h1>Cairn · Astra Memory Fabric</h1>
+          <p style="font-size:24px; color:#52525b; margin:18px 0 34px; line-height:1.4;">
+            Shared memory, namespace isolation, and file-aware orchestration for every AI agent you run.
+          </p>
+          <p style="font-size:18px; color:#3f3f46; margin:0 0 10px;">
+            <strong>Team QPie</strong> · Suraj &amp; Contributors
+          </p>
+          <p class="mono" style="font-size:13px; letter-spacing:0.14em; color:#8e8e93; margin:0;">
+            DECEMBER 12–26, 2026
+          </p>
+        </div>
+
+        <div class="slide-foot">
+          <span>Team QPie · Cairn (Astra Memory Fabric)</span>
+          <span>01 / 07</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 02 / 07: THE PROBLEM -->
+      <section class="slide">
+        <div class="slide-head">
+          <div class="brand-left"><span class="brand-badge">B</span> Buildathon</div>
+          <div class="brand-right">by <span class="studio1-mark">S1</span> Studio1</div>
+        </div>
+
+        <div>
+          <p class="kicker">01 · THE PROBLEM</p>
+          <h2>What's broken today?</h2>
+        </div>
+
+        <div class="split-main">
+          <div>
+            <div class="item-row">
+              <span class="item-num">01</span>
+              <div>
+                <p class="item-title">Multi-agent developers &amp; teams</p>
+                <p class="item-desc">Engineers switch between Astra, Claude Code, Codex, and Gemini across personal and company projects.</p>
+              </div>
+            </div>
+            <div class="item-row">
+              <span class="item-num">02</span>
+              <div>
+                <p class="item-title">Context loss &amp; repeated failures</p>
+                <p class="item-desc">Every new agent session starts blind—repeating failed approaches, overwriting decisions, or pasting 50k-token chats.</p>
+              </div>
+            </div>
+            <div class="item-row" style="margin-bottom:0;">
+              <span class="item-num">03</span>
+              <div>
+                <p class="item-title">Why it matters now</p>
+                <p class="item-desc">MCP standardized tool calls, but agents still lack a shared, permissioned memory and file-locking control plane.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-muted">
+            <p class="mono" style="font-size:12px; letter-spacing:0.14em; color:#71717a; margin:0 0 18px;">BY THE NUMBERS</p>
+            <p class="stat-big">97%</p>
+            <p style="font-size:20px; color:#27272a; line-height:1.4; margin:0 0 28px;">
+              fewer tokens injected per session when replacing raw chat transcripts with ranked context packets.
+            </p>
+            <p style="font-size:13px; color:#8e8e93; margin:0;">Cairn Benchmark · 50k raw tokens → 1,420 signal tokens</p>
+          </div>
+        </div>
+
+        <div class="slide-foot">
+          <span>Team QPie · Cairn (Astra Memory Fabric)</span>
+          <span>02 / 07</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 03 / 07: THE SOLUTION -->
+      <section class="slide">
+        <div class="slide-head">
+          <div class="brand-left"><span class="brand-badge">B</span> Buildathon</div>
+          <div class="brand-right">by <span class="studio1-mark">S1</span> Studio1</div>
+        </div>
+
+        <div class="split-main">
+          <div>
+            <p class="kicker">02 · THE SOLUTION</p>
+            <h2>Meet Cairn</h2>
+            <p style="font-size:21px; color:#3f3f46; line-height:1.45; margin:16px 0 28px;">
+              An MCP-first shared memory &amp; orchestration fabric so any agent can pick up right where another left off.
+            </p>
+            <div class="item-row">
+              <span class="bullet-sq"></span>
+              <p style="margin:0; font-size:18px; color:#27272a;"><strong>4-Layer Memory + Provenance:</strong> Semantic, episodic, procedural, and working memory with verified vs. inferred trust levels.</p>
+            </div>
+            <div class="item-row">
+              <span class="bullet-sq"></span>
+              <p style="margin:0; font-size:18px; color:#27272a;"><strong>Zero-Trust Security:</strong> Auto secret redaction, L7 untrusted-memory fencing, and Personal / Team / Project namespace isolation.</p>
+            </div>
+            <div class="item-row" style="margin-bottom:0;">
+              <span class="bullet-sq"></span>
+              <p style="margin:0; font-size:18px; color:#27272a;"><strong>Zero-Key Local-First:</strong> Runs offline in browser/STDIO out of the box, with optional Supabase team sync.</p>
+            </div>
+          </div>
+
+          <div class="shot-frame">
+            <img src="deck-assets/dashboard.png" alt="Cairn Shared Memory Workbench" />
+          </div>
+        </div>
+
+        <div class="slide-foot">
+          <span>Team QPie · Cairn (Astra Memory Fabric)</span>
+          <span>03 / 07</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 04 / 07: HOW IT WORKS -->
+      <section class="slide">
+        <div class="slide-head">
+          <div class="brand-left"><span class="brand-badge">B</span> Buildathon</div>
+          <div class="brand-right">by <span class="studio1-mark">S1</span> Studio1</div>
+        </div>
+
+        <div>
+          <p class="kicker">03 · HOW IT WORKS</p>
+          <h2>From agent call to verified continuity</h2>
+        </div>
+
+        <div>
+          <div class="cols-3">
+            <div class="card-muted">
+              <p class="mono" style="color:#f26522; font-weight:700; margin:0 0 10px;">01</p>
+              <h3 style="margin:0 0 10px; font-size:24px;">MCP Request</h3>
+              <p style="margin:0; font-size:16px; color:#52525b; line-height:1.5;">
+                Agent connects over STDIO or Streamable HTTP (<span class="mono">POST /mcp</span>) with scoped user + agent identity.
+              </p>
+            </div>
+            <div class="card-muted">
+              <p class="mono" style="color:#f26522; font-weight:700; margin:0 0 10px;">02</p>
+              <h3 style="margin:0 0 10px; font-size:24px;">Memory &amp; File Engine</h3>
+              <p style="margin:0; font-size:16px; color:#52525b; line-height:1.5;">
+                Redacts secrets, checks contradictions &amp; file leases, ranks with <span class="mono">0.50R+0.20I+0.15C+0.15T</span>, and builds L0–L9 context.
+              </p>
+            </div>
+            <div class="card-muted">
+              <p class="mono" style="color:#f26522; font-weight:700; margin:0 0 10px;">03</p>
+              <h3 style="margin:0 0 10px; font-size:24px;">Scoped Handoff</h3>
+              <p style="margin:0; font-size:16px; color:#52525b; line-height:1.5;">
+                Next agent receives exact decisions, failure history, and pinned file versions—ready to execute immediately.
+              </p>
+            </div>
+          </div>
+
+          <p style="font-size:14px; color:#71717a; margin:12px 0 0;">
+            <strong class="mono" style="letter-spacing:0.12em; color:#8e8e93; margin-right:14px;">BUILT WITH</strong>
+            TypeScript · Node.js + Express · MCP JSON-RPC 2.0 · React 19 + Vite · Supabase PostgreSQL (RLS)
+          </p>
+        </div>
+
+        <div class="slide-foot">
+          <span>Team QPie · Cairn (Astra Memory Fabric)</span>
+          <span>04 / 07</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 05 / 07: DEMO -->
+      <section class="slide">
+        <div class="slide-head">
+          <div class="brand-left"><span class="brand-badge">B</span> Buildathon</div>
+          <div class="brand-right">by <span class="studio1-mark">S1</span> Studio1</div>
+        </div>
+
+        <div>
+          <p class="kicker">04 · DEMO</p>
+          <h2>See it in action</h2>
+        </div>
+
+        <div class="split-main">
+          <div>
+            <div style="margin-bottom:26px;">
+              <p class="mono" style="font-size:12px; letter-spacing:0.14em; color:#8e8e93; margin:0 0 6px;">LIVE DEMO</p>
+              <p style="font-size:22px; font-weight:700; margin:0;">http://localhost:3000 (npm run dev)</p>
+            </div>
+            <div style="margin-bottom:26px;">
+              <p class="mono" style="font-size:12px; letter-spacing:0.14em; color:#8e8e93; margin:0 0 6px;">CODE</p>
+              <p style="font-size:22px; font-weight:700; margin:0;">github.com/gitsuraj7/qpieMCP</p>
+            </div>
+            <div>
+              <p class="mono" style="font-size:12px; letter-spacing:0.14em; color:#8e8e93; margin:0 0 6px;">VIDEO</p>
+              <p style="font-size:22px; font-weight:700; margin:0;">cairn-demo-60s.mp4 (40s Matte 3D Showcase)</p>
+            </div>
+          </div>
+
+          <div class="shot-frame">
+            <img src="deck-assets/hero.png" alt="Cairn Landing & WebGL2 Topology" />
+          </div>
+        </div>
+
+        <div class="slide-foot">
+          <span>Team QPie · Cairn (Astra Memory Fabric)</span>
+          <span>05 / 07</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 06 / 07: IMPACT AND WHAT'S NEXT -->
+      <section class="slide">
+        <div class="slide-head">
+          <div class="brand-left"><span class="brand-badge">B</span> Buildathon</div>
+          <div class="brand-right">by <span class="studio1-mark">S1</span> Studio1</div>
+        </div>
+
+        <div>
+          <p class="kicker">05 · IMPACT AND WHAT'S NEXT</p>
+          <h2>Why it matters</h2>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1.55fr 1fr; gap:36px; align-items:center; flex:1;">
+          <div class="cols-3" style="margin:0;">
+            <div class="card-muted">
+              <p class="stat-big">17</p>
+              <p style="margin:0; font-size:16px; color:#52525b;">MCP tools + 5 resource views + 9 prompts</p>
+            </div>
+            <div class="card-muted">
+              <p class="stat-big">27</p>
+              <p style="margin:0; font-size:16px; color:#52525b;">Supabase Postgres tables with RLS policies</p>
+            </div>
+            <div class="card-muted">
+              <p class="stat-big">18/18</p>
+              <p style="margin:0; font-size:16px; color:#52525b;">Automated security, isolation &amp; MCP tests passing</p>
+            </div>
+          </div>
+
+          <div>
+            <p class="mono" style="font-size:12px; letter-spacing:0.14em; color:#71717a; margin:0 0 18px;">NEXT 30 DAYS</p>
+            <div class="item-row" style="align-items:center;">
+              <span class="check-box"></span>
+              <p style="margin:0; font-size:17px;">Add hybrid pgvector + keyword retrieval</p>
+            </div>
+            <div class="item-row" style="align-items:center;">
+              <span class="check-box"></span>
+              <p style="margin:0; font-size:17px;">Ship Bearer OAuth token verification for remote MCP</p>
+            </div>
+            <div class="item-row" style="align-items:center; margin-bottom:0;">
+              <span class="check-box"></span>
+              <p style="margin:0; font-size:17px;">One-click GitHub &amp; Google Drive file connectors</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-foot">
+          <span>Team QPie · Cairn (Astra Memory Fabric)</span>
+          <span>06 / 07</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 07 / 07: THE TEAM -->
+      <section class="slide">
+        <div class="slide-head">
+          <div class="brand-left"><span class="brand-badge">B</span> Buildathon</div>
+          <div class="brand-right">by <span class="studio1-mark">S1</span> Studio1</div>
+        </div>
+
+        <div class="split-main">
+          <div>
+            <p class="kicker">06 · THE TEAM</p>
+            <h1>Thank you</h1>
+            <p style="font-size:21px; color:#52525b; line-height:1.45; margin:18px 0 32px;">
+              Questions? Find us at the demo table or on the Studio1 Discord.
+            </p>
+            <p style="font-size:16px; color:#27272a; margin:0;">
+              <span class="mono" style="font-size:12px; letter-spacing:0.14em; color:#8e8e93; margin-right:12px;">REPO</span>
+              <strong>github.com/gitsuraj7/qpieMCP</strong>
+            </p>
+          </div>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px;">
+            <div class="card-muted" style="text-align:center; padding:34px 20px;">
+              <div style="width:92px; height:92px; border-radius:9999px; background:#111113; color:#fff; display:grid; place-items:center; margin:0 auto 18px; font-size:28px; font-weight:800;">
+                S
+              </div>
+              <p style="font-size:20px; font-weight:700; margin:0 0 6px;">Suraj</p>
+              <p style="font-size:14px; color:#52525b; margin:0 0 10px;">Architecture, MCP &amp; Full-Stack</p>
+              <p class="mono" style="font-size:13px; color:#8e8e93; margin:0;">@gitsuraj7</p>
+            </div>
+            <div class="card-muted" style="text-align:center; padding:34px 20px;">
+              <div style="width:92px; height:92px; border-radius:9999px; background:#f26522; color:#fff; display:grid; place-items:center; margin:0 auto 18px; font-size:24px; font-weight:800;">
+                Qπ
+              </div>
+              <p style="font-size:20px; font-weight:700; margin:0 0 6px;">Team QPie</p>
+              <p style="font-size:14px; color:#52525b; margin:0 0 10px;">AI Systems, Design &amp; Motion</p>
+              <p class="mono" style="font-size:13px; color:#8e8e93; margin:0;">a qpie production</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-foot">
+          <span>Team QPie · Cairn (Astra Memory Fabric)</span>
+          <span>07 / 07</span>
+        </div>
+      </section>
+    </div>
+
+    <div class="nav-hint mono">Ctrl+P → Save as PDF (16:9) · ↑/↓ to scroll slides</div>
+    <script>
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      let idx = 0;
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') {
+          idx = Math.min(slides.length - 1, idx + 1);
+          slides[idx].scrollIntoView({ behavior: 'smooth', block: 'center' });
+        } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+          idx = Math.max(0, idx - 1);
+          slides[idx].scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      });
+    </script>
+  </body>
+</html>
