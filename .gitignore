@@ -15,3 +15,5 @@ data/
 .cairn-mcp-config.json
 .aistudio/
 *.zip
+demo-video/node_modules/
+demo-video/.hyperframes/

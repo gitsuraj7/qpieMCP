@@ -26,6 +26,7 @@ import { McpSecurityView } from './components/McpSecurityView';
 import { DiscoverView } from './components/DiscoverView';
 import { LandingPage } from './components/LandingPage';
 import { QpieIntro } from './components/QpieIntro';
+import { BackgroundMusic } from './components/BackgroundMusic';
 import { BrandMark, BRAND_NAME } from './components/BrandMark';
 import type { SetupMode } from './lib/mcpConfig';
 
@@ -489,6 +490,7 @@ export default function App() {
     return (
       <>
         {showIntro && <QpieIntro onDone={handleIntroDone} />}
+        <BackgroundMusic />
         <LandingPage
           onOpenDashboard={openDashboard}
           onOpenSignIn={handleOpenSignIn}
@@ -605,6 +607,7 @@ export default function App() {
   return (
     <div className="min-h-screen flex gap-2 sm:gap-3 p-2 sm:p-2.5 lg:p-3.5 text-[#F2F2F3]">
       {showIntro && <QpieIntro onDone={handleIntroDone} />}
+        <BackgroundMusic />
       {/* Desktop Floating Rounded Rail (Expanded or Collapsed) */}
       <aside
         className={`hidden lg:block shrink-0 sticky top-3.5 h-[calc(100vh-1.75rem)] transition-[width] duration-200 ease-out ${
