@@ -1,0 +1,176 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #0B0B0C;
+    color: #F2F2F3;
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  /* Quiet matte anodized carbon surface — paired with the live WebGL2 Cairn background */
+  body {
+    background-color: #0B0B0C;
+    color: #F2F2F3;
+    position: relative;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+  }
+
+  button, a, select, input, textarea {
+    outline-color: #B8A9C9;
+  }
+
+  select option {
+    background-color: #141417;
+    color: #F2F2F3;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer components {
+  /* Matte architectural panels — translucent enough for the WebGL2 particle field to breathe */
+  .amf-panel {
+    background-color: rgba(16, 16, 18, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    backdrop-filter: blur(10px);
+  }
+
+  .amf-card {
+    background-color: rgba(19, 19, 22, 0.74);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(10px);
+  }
+
+  .amf-card-interactive {
+    background-color: rgba(19, 19, 22, 0.74);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(10px);
+    transition: background-color 180ms ease, border-color 180ms ease;
+  }
+
+  .amf-card-interactive:hover {
+    background-color: rgba(24, 24, 28, 0.84);
+    border-color: rgba(255, 255, 255, 0.16);
+  }
+
+  /* Active navigation capsule — clean matte anodized slate with crisp mineral edge */
+  .amf-nav-active {
+    background-color: #1B1B20;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: #FFFFFF;
+  }
+
+  .amf-nav-glow-bar {
+    background-color: #C7BAD4;
+  }
+
+  /* Matte chalk-white primary buttons — zero purple gradient slop */
+  .amf-btn-primary,
+  .amf-btn-lavender {
+    background-color: #F2F2F3;
+    color: #0B0B0C;
+    border: 1px solid transparent;
+    transition: background-color 160ms ease, transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .amf-btn-primary:hover:not(:disabled),
+  .amf-btn-lavender:hover:not(:disabled) {
+    background-color: #FFFFFF;
+  }
+
+  .amf-btn-primary:active:not(:disabled),
+  .amf-btn-lavender:active:not(:disabled) {
+    transform: scale(0.985);
+  }
+
+  .amf-input {
+    background-color: #0B0B0D;
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    color: #F2F2F3;
+    transition: border-color 160ms ease;
+  }
+
+  .amf-input::placeholder {
+    color: #63636B;
+  }
+
+  .amf-input:focus {
+    border-color: rgba(255, 255, 255, 0.34);
+    outline: none;
+  }
+}
+
+/* Smooth subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+@keyframes amf-flow-dash {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+.amf-flow-line {
+  stroke-dasharray: 4 10;
+  animation: amf-flow-dash 2.2s linear infinite;
+}
+
+.amf-reveal {
+  opacity: 0;
+  transform: translate3d(0, 20px, 0);
+  transition:
+    opacity 620ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 620ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.amf-reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  .amf-reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Unlayered so it cleanly overrides cairn-scroll-bg.js's injected .cairn-rail rule */
+body.cairn-in-app .cairn-rail {
+  display: none;
+}

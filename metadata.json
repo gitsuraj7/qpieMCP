@@ -1,0 +1,6 @@
+{
+  "name": "Astra Memory Fabric",
+  "description": "Shared context, namespace isolation, cross-agent handoffs, MCP gateway, and file-aware orchestration infrastructure for AI agents.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
