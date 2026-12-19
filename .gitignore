@@ -18,3 +18,5 @@ data/
 demo-video/node_modules/
 demo-video/.hyperframes/
 demo-video/ref-recording.mp4
+
+.vercel
