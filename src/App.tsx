@@ -25,6 +25,7 @@ import { OrchestrationView } from './components/OrchestrationView';
 import { McpSecurityView } from './components/McpSecurityView';
 import { DiscoverView } from './components/DiscoverView';
 import { LandingPage } from './components/LandingPage';
+import { QpieIntro } from './components/QpieIntro';
 import { BrandMark, BRAND_NAME } from './components/BrandMark';
 import type { SetupMode } from './lib/mcpConfig';
 
@@ -60,6 +61,8 @@ const NAV_ITEMS: Array<{ id: TabId; label: string; icon: typeof LayoutDashboard 
 ];
 
 export default function App() {
+  const [showIntro, setShowIntro] = useState(true);
+  const handleIntroDone = useCallback(() => setShowIntro(false), []);
   const [view, setView] = useState<'landing' | 'app'>('landing');
   const [signInOpen, setSignInOpen] = useState(false);
   const [signInMode, setSignInMode] = useState<SetupMode>('personal');
@@ -485,6 +488,7 @@ export default function App() {
   if (view === 'landing') {
     return (
       <>
+        {showIntro && <QpieIntro onDone={handleIntroDone} />}
         <LandingPage
           onOpenDashboard={openDashboard}
           onOpenSignIn={handleOpenSignIn}
@@ -600,6 +604,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex gap-2 sm:gap-3 p-2 sm:p-2.5 lg:p-3.5 text-[#F2F2F3]">
+      {showIntro && <QpieIntro onDone={handleIntroDone} />}
       {/* Desktop Floating Rounded Rail (Expanded or Collapsed) */}
       <aside
         className={`hidden lg:block shrink-0 sticky top-3.5 h-[calc(100vh-1.75rem)] transition-[width] duration-200 ease-out ${
