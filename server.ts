@@ -7,6 +7,12 @@ import { AmfError, AmfService } from './src/engine/service';
 import { PROMPT_TEMPLATES } from './src/engine/prompts';
 import { handleMcpRequest, MCP_TOOLS, type JsonRpcRequest } from './src/mcp/handler';
 import { getTeamSyncStatus, pullTeamSnapshot, pushTeamSnapshot } from './src/engine/supabaseSync';
+import {
+  getGeniffyStatus,
+  previewGeniffySetup,
+  pushSharedMemoriesToGeniffy,
+  searchGeniffyMemories,
+} from './src/engine/geniffyBridge';
 import type { ActorIdentity } from './src/engine/types';
 
 const app = express();
@@ -506,6 +512,49 @@ app.get('/api/sync/pull/:namespaceId', async (req, res) => {
 
     const remote = await pullTeamSnapshot(namespaceId);
     res.json({ ok: true, snapshot: remote, status: getTeamSyncStatus() });
+  } catch (err) {
+    handleError(res, err);
+  }
+});
+
+// Geniffy CLI Bridge Routes
+app.get('/api/geniffy/status', async (_req, res) => {
+  try {
+    res.json(await getGeniffyStatus());
+  } catch (err) {
+    handleError(res, err);
+  }
+});
+
+app.get('/api/geniffy/setup-preview', async (_req, res) => {
+  try {
+    const preview = await previewGeniffySetup();
+    res.json({ ok: true, preview });
+  } catch (err) {
+    handleError(res, err);
+  }
+});
+
+app.post('/api/geniffy/sync/:namespaceId', async (req, res) => {
+  try {
+    const actor = resolveActor(req);
+    const snap = service.getWorkspaceSnapshot(actor, req.params.namespaceId);
+    const result = await pushSharedMemoriesToGeniffy(snap.namespace?.name ?? req.params.namespaceId, snap.memories);
+    res.json({ ok: true, ...result });
+  } catch (err) {
+    handleError(res, err);
+  }
+});
+
+app.get('/api/geniffy/search', async (req, res) => {
+  try {
+    const q = String(req.query.q ?? '').trim();
+    if (!q) {
+      res.status(400).json({ error: 'VALIDATION_ERROR', message: 'Query parameter q is required.' });
+      return;
+    }
+    const results = await searchGeniffyMemories(q);
+    res.json({ ok: true, results });
   } catch (err) {
     handleError(res, err);
   }

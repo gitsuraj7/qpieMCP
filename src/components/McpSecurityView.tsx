@@ -54,6 +54,8 @@ export function McpSecurityView({
     lastSyncedNamespaceId: string | null;
   } | null>(null);
   const [syncBusy, setSyncBusy] = useState<'status' | 'push' | 'pull' | null>(null);
+  const [geniffyPreview, setGeniffyPreview] = useState('');
+  const [geniffyBusy, setGeniffyBusy] = useState(false);
 
   const [showRegister, setShowRegister] = useState(false);
   const [agentName, setAgentName] = useState('');
@@ -386,6 +388,74 @@ CAIRN_SYNC_TABLE=cairn_workspace_snapshots`}</pre>
               </p>
             </section>
           </div>
+
+          <section className="amf-card rounded-2xl p-5 sm:p-6 space-y-4">
+            <div className="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <h3 className="text-sm font-semibold text-white">Geniffy CLI Bridge (geniffy-cli v0.2.1)</h3>
+                <p className="text-xs text-zinc-400 mt-1">
+                  Wire Geniffy across Cursor, OpenCode, Windsurf, and Gemini CLI with <span className="font-mono text-zinc-200">npx geniffy-cli setup</span>, or mirror secret-redacted shared memories via <span className="font-mono text-zinc-200">/api/geniffy/*</span>.
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => copyWithFeedback('npx geniffy-cli setup', 'Geniffy setup command')}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.11] bg-white/[0.04] px-3.5 py-1.5 text-xs font-medium text-zinc-200 hover:bg-white/[0.09] hover:text-white whitespace-nowrap"
+                >
+                  <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                  Copy npx geniffy-cli setup
+                </button>
+                <button
+                  type="button"
+                  disabled={geniffyBusy}
+                  onClick={async () => {
+                    setGeniffyBusy(true);
+                    try {
+                      const res = await fetch('/api/geniffy/setup-preview');
+                      const data = (await res.json()) as { preview?: string; message?: string };
+                      setGeniffyPreview(data.preview || data.message || 'Geniffy CLI preview unavailable in static mode.');
+                    } catch {
+                      setGeniffyPreview('Run "npx geniffy-cli setup --dry-run" locally when using static hosting.');
+                    } finally {
+                      setGeniffyBusy(false);
+                    }
+                  }}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.11] bg-white/[0.04] px-3.5 py-1.5 text-xs font-medium text-zinc-200 hover:bg-white/[0.09] hover:text-white disabled:opacity-50 whitespace-nowrap"
+                >
+                  {geniffyBusy ? 'Checking…' : 'Preview AI Clients'}
+                </button>
+                <button
+                  type="button"
+                  disabled={geniffyBusy || snapshot.namespace.scopeType === 'personal'}
+                  onClick={async () => {
+                    setGeniffyBusy(true);
+                    try {
+                      const res = await fetch(`/api/geniffy/sync/${encodeURIComponent(snapshot.namespace.id)}`, {
+                        method: 'POST',
+                        headers: { 'X-AMF-User-Id': actor.userId, 'X-AMF-Agent-Id': actor.agentId },
+                      });
+                      const data = (await res.json()) as { pushed?: number; skippedPrivate?: number; message?: string };
+                      if (!res.ok) throw new Error(data.message || 'Geniffy sync failed');
+                      onNotice(`Synced ${data.pushed ?? 0} shared memories to Geniffy (${data.skippedPrivate ?? 0} private skipped).`);
+                    } catch (err) {
+                      onNotice(err instanceof Error ? err.message : 'Run locally with GENIFFY_API_KEY or geniffy login.', 'error');
+                    } finally {
+                      setGeniffyBusy(false);
+                    }
+                  }}
+                  className="amf-btn-primary inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-semibold disabled:opacity-45 whitespace-nowrap"
+                >
+                  Sync to Geniffy
+                </button>
+              </div>
+            </div>
+            {geniffyPreview && (
+              <pre className="overflow-x-auto whitespace-pre rounded-xl border border-white/[0.06] bg-[#0A0A0D] p-3.5 font-mono text-[11px] leading-relaxed text-zinc-300">
+                {geniffyPreview}
+              </pre>
+            )}
+          </section>
 
           <section className="amf-card rounded-2xl p-5 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-3">

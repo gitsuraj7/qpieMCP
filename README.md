@@ -10,6 +10,7 @@ Shared context, namespace isolation, cross-agent handoffs, MCP gateway, and file
 - **Web Workbench**: Stores all workspace state **exclusively on each visitor's own device** (`localStorage`), with one-click JSON export/import backup. Works both full-stack (`npm run dev`) and as a pure static site (GitHub Pages / Vercel / Netlify).
 - **Local CLI / STDIO MCP Server**: Stores data **outside this repository** in `~/.cairn/cairn-store.json` (override with `CAIRN_DATA_DIR`), so pushing to GitHub never leaks your memories or workspace data.
 - **Optional Team Sync**: Set `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` on your server and run `migrations/002_team_sync_snapshots.sql` to push/pull shared team, project, and org namespaces (personal namespaces remain strictly local).
+- **Optional Geniffy CLI Bridge**: Includes `geniffy-cli` (`npm run geniffy:setup` / `npx geniffy-cli setup`) and `/api/geniffy/*` routes to mirror non-private, secret-redacted project memories to Geniffy (`geniffy login` or `GENIFFY_API_KEY`).
 
 ## Architecture
 
